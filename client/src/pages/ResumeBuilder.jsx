@@ -19,7 +19,7 @@ import toast from 'react-hot-toast'
 const ResumeBuilder = () => {
 
   const { resumeId } = useParams()
-  const { token } =useSelector(state => state.auth)
+  const { token } = useSelector(state => state.auth)
 
   const [resumeData, setResumeData ] = useState({
     _id: '',
@@ -181,7 +181,7 @@ const ResumeBuilder = () => {
                         )}
 
                         { activeSection.id === 'projects' && (
-                          <ProjectForm data={resumeData.project} onChange={(data)=> setResumeData(prev => ({...prev, project: data}))}  />
+                          <ProjectForm data={resumeData.project || []} onChange={(data)=> setResumeData(prev => ({...prev, project: data}))}  />
                         )}
 
                         { activeSection.id === 'skills' && (

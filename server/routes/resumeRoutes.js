@@ -14,3 +14,4 @@ resumeRouter.post('/upload-resume', protect, uploadResume)
 resumeRouter.get('/public/:resumeId', getPublicResumeById)
 
 export default resumeRouter;
+
