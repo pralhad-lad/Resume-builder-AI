@@ -54,7 +54,7 @@ const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackgroun
           <div className="flex flex-col gap-1 text-sm">
             <p>Remove Background</p>
 
-            {/* WORKING TOGGLE SWITCH */}
+           
             <label className="relative inline-flex items-center cursor-pointer">
               <input
                 type="checkbox"
@@ -65,7 +65,6 @@ const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackgroun
 
               <div className="w-10 h-5 bg-slate-300 rounded-full peer-checked:bg-green-600 transition-colors duration-200"></div>
 
-              {/* WHITE CIRCLE SLIDES */}
               <span className="absolute left-1 top-1 w-3 h-3 bg-white rounded-full transition-transform duration-200 peer-checked:translate-x-5"></span>
             </label>
           </div>

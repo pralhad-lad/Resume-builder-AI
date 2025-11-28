@@ -66,7 +66,7 @@ const Dashboard = () => {
   };
 
   const uploadResume = async (event) => {
-    // if called from form submit, prevent default
+    
     if (event && event.preventDefault) event.preventDefault();
 
     setIsLoading(true);
@@ -78,7 +78,7 @@ const Dashboard = () => {
     }
 
     try {
-      // Read the file and convert to text using pdfToText (same as before)
+      
       const arrayBuffer = await resume.arrayBuffer();
       const resumeText = await pdfToText(new Uint8Array(arrayBuffer));
 
@@ -92,24 +92,24 @@ const Dashboard = () => {
         }
       );
 
-      // If backend returns resumeId, navigate to builder with that id
+     
       if (data?.resumeId) {
         navigate(`/app/builder/${data.resumeId}`);
       } else if (data?.resume?._id) {
         navigate(`/app/builder/${data.resume._id}`);
       } else {
-        // fallback: refresh list and close modal
+        
         await loadAllResumes();
       }
 
       setTitle("");
-      // revoke object URL if you created one earlier (prevent memory leak)
+     
       try {
         if (resume && resume.previewUrl) {
           URL.revokeObjectURL(resume.previewUrl);
         }
       } catch (err) {
-        // ignore revoke errors
+       
       }
       setResume(null);
       setShowUploadResume(false);
@@ -123,7 +123,7 @@ const Dashboard = () => {
     try {
       event.preventDefault();
 
-      // Send FormData to match backend expectation (resumeBuilder uses FormData)
+     
       const formData = new FormData();
       formData.append("resumeId", editResumeId);
       formData.append("resumeData", JSON.stringify({ title }));
@@ -131,7 +131,7 @@ const Dashboard = () => {
       const { data } = await api.put("/api/resumes/update", formData, {
         headers: {
           Authorization: token,
-          // Do NOT set Content-Type here; let browser set multipart boundary.
+          
         },
       });
 
@@ -168,7 +168,7 @@ const Dashboard = () => {
 
   useEffect(() => {
     loadAllResumes();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, []);
 
   return (
@@ -181,7 +181,7 @@ const Dashboard = () => {
         <div className="flex gap-4">
           <button
             onClick={() => {
-              // open create modal in "create" mode (clear any edit id)
+              
               setEditResumeId("");
               setTitle("");
               setShowCreateResume(true);
@@ -247,7 +247,7 @@ const Dashboard = () => {
                   />
                   <PencilIcon
                     onClick={() => {
-                      // prepare edit flow: open create modal but in "edit" mode
+                     
                       setEditResumeId(resume._id);
                       setTitle(resume.title);
                       setShowCreateResume(true);
@@ -260,14 +260,14 @@ const Dashboard = () => {
           })}
         </div>
 
-        {/* UPLOAD MODAL */}
+       
         {showUploadResume && (
-          // overlay - close when background clicked
+          
           <div
             onClick={() => {
               setShowUploadResume(false);
               setTitle("");
-              // Clear resume object & revoke preview if exists
+              
               if (resume && resume.previewUrl) {
                 try {
                   URL.revokeObjectURL(resume.previewUrl);
@@ -277,7 +277,7 @@ const Dashboard = () => {
             }}
             className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-10 flex items-center justify-center"
           >
-            {/* inner form - stop propagation so clicks inside don't close */}
+           
             <form
               onSubmit={uploadResume}
               onClick={(e) => e.stopPropagation()}
@@ -317,12 +317,12 @@ const Dashboard = () => {
                   accept=".pdf"
                   hidden
                   onChange={(e) => {
-                    // safe access to files
+                   
                     const file = e?.target?.files?.[0];
                     if (file && file instanceof File) {
-                      // create previewUrl and attach to file object for potential revoke later
+                      
                       const previewUrl = URL.createObjectURL(file);
-                      // we attach previewUrl property to the File object only in state (safe)
+                     
                       file.previewUrl = previewUrl;
                       setResume(file);
                       console.log("Preview URL:", previewUrl);
@@ -361,9 +361,9 @@ const Dashboard = () => {
           </div>
         )}
 
-        {/* CREATE RESUME MODAL ADDED */}
+      
         {showCreateResume && (
-          // overlay - close when background clicked
+          
           <div
             onClick={() => {
               setShowCreateResume(false);
@@ -372,7 +372,7 @@ const Dashboard = () => {
             }}
             className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-10 flex items-center justify-center"
           >
-            {/* inner form - stop propagation */}
+            
             <form
               onSubmit={editResumeId ? editTitle : createResume}
               onClick={(e) => e.stopPropagation()}

@@ -39,16 +39,15 @@ const ExperienceForm = ({ data, onChange }) => {
     const prompt = `Enhance this job description ${experience.description} for the position of ${experience.position} at ${experience.company}`;
 
     try {
-      // ⭐ CHANGE: use 'Bearer ' + token so backend auth middleware accepts it
-      // ⭐ CHANGE: avoid destructuring into `data` (shadowing). Use res variable.
+     
       const res = await api.post(
         '/api/ai/enhance-job-desc',
         { userContent: prompt },
-        { headers: { Authorization: 'Bearer ' + token } } // ⭐ CHANGE
+        { headers: { Authorization: 'Bearer ' + token } } 
       );
 
-      // ⭐ CHANGE: backend returns { enhanceContent }, use that field name
-      updateExperience(index, "description", res.data.enhanceContent); // ⭐ CHANGE
+     
+      updateExperience(index, "description", res.data.enhanceContent); 
 
     } catch (error) {
       // improved error message parsing

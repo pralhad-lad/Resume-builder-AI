@@ -12,7 +12,7 @@ export const enhanceProfessionalSummary = async (req, res) => {
             return res.status(400).json({ message: 'Missing required fields' })
         }
 
-        // ⭐ CHANGE 1: replaced ai.chat.completions.create() with ai.responses.create()
+        
         const response = await ai.responses.create({
             model: process.env.OPENAI_MODEL,
             messages: [
@@ -24,7 +24,7 @@ export const enhanceProfessionalSummary = async (req, res) => {
             ],
         })
 
-        // ⭐ CHANGE 2: replaced response.choices[0].message.content with response.output_text
+       
         const enhanceContent = response.output_text;
         return res.status(200).json({ enhanceContent })
     } catch (error) {
@@ -43,7 +43,7 @@ export const enhanceJobDescription = async (req, res) => {
             return res.status(400).json({ message: 'Missing required fields' })
         }
 
-        // ⭐ CHANGE 3: replaced ai.chat.completions.create() with ai.responses.create()
+        
         const response = await ai.responses.create({
             model: process.env.OPENAI_MODEL,
             messages: [
@@ -58,7 +58,7 @@ export const enhanceJobDescription = async (req, res) => {
             ],
         })
 
-        // ⭐ CHANGE 4
+       
         const enhanceContent = response.output_text;
         return res.status(200).json({ enhanceContent })
     } catch (error) {
@@ -126,8 +126,7 @@ export const uploadResume = async (req, res) => {
         }
         `;
 
-        // ⭐ CHANGE 5: replaced ai.chat.completions.create() with ai.responses.create()
-        // ⭐ CHANGE 6: removed response_format because unsupported for Gemini
+        
         const response = await ai.responses.create({
             model: process.env.OPENAI_MODEL,
             messages: [
@@ -142,7 +141,7 @@ export const uploadResume = async (req, res) => {
             ],
         })
 
-        // ⭐ CHANGE 7: replaced response.choices[0].message.content with response.output_text
+       
         const extractedData = response.output_text;
 
         const parsedData = JSON.parse(extractedData)

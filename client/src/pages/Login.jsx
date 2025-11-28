@@ -22,7 +22,7 @@ const Login = () => {
     const handleSubmit = async (e) => {
     e.preventDefault()
     try {
-        // ⭐ FIXED (changed user -> users)
+       
         const { data } = await api.post(`/api/users/${state}`, formData)
         
         dispatch(login(data))

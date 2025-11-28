@@ -28,7 +28,7 @@ const ResumeBuilder = () => {
     professional_summary: '',
     experience: [],
     education: [],
-    project: [],   // renamed here
+    project: [],   
     skills: [],
     template:"classic",
     accent_color: '#3B82F6',

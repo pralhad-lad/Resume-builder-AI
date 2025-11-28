@@ -93,7 +93,7 @@ const ClassicTemplate = ({ data, accentColor }) => {
                             <li key={index} className="border-l-4 pl-4 border-gray-300">
                                 <p className="font-bold text-lg">{proj.name}</p>
 
-                                {/* FIXED: SHOW PROJECT TYPE */}
+                               
                                 {proj.project_type && (
                                     <p className="text-sm font-medium" style={{ color: accentColor }}>
                                         {proj.project_type}

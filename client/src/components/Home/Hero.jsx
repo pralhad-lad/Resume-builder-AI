@@ -19,7 +19,7 @@ const Hero = () => {
   return (
         <>
             <div className="min-h-screen pb-20">
-                {/* Navbar */}
+              
                 <nav className="z-50 flex items-center justify-between w-full py-4 px-6 md:px-16 lg:px-24 xl:px-40 text-sm">
                     <a href="https://prebuiltui.com">
                         <img src="/logo.svg" alt="logo" className='h-11 w-auto'/>
@@ -51,7 +51,7 @@ const Hero = () => {
                     </button>
                 </nav>
 
-                {/* Mobile Menu */}
+               
                 <div className={`fixed inset-0 z-[100] bg-black/40 text-black backdrop-blur flex flex-col items-center justify-center text-lg gap-8 md:hidden transition-transform duration-300 ${menuOpen ? "translate-x-0" : "-translate-x-full"}`} >
                     <a href="#" className="text-white">Home</a>
                     <a href="#features" className="text-white">Features</a>
@@ -62,11 +62,11 @@ const Hero = () => {
                     </button>
                 </div>
 
-                {/* Hero Section */}
+                
                 <div className="relative flex flex-col items-center justify-center text-sm px-4 md:px-16 lg:px-24 xl:px-40 text-black">
                     <div className="absolute top-28 xl:top-10 -z-10 left-1/4 size-72 sm:size-96 xl:size-120 2xl:size-132 bg-green-300 blur-[100px] opacity-30"></div>
 
-                    {/* Avatars + Stars */}
+                   
                     <div className="flex items-center mt-24">
                         <div className="flex -space-x-3 pr-3">
                             <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200" alt="user3" className="size-8 object-cover rounded-full border-2 border-white hover:-translate-y-0.5 transition z-[1]" />
@@ -88,14 +88,14 @@ const Hero = () => {
                         </div>
                     </div>
 
-                    {/* Headline + CTA */}
+                  
                     <h1 className="text-5xl md:text-6xl font-semibold max-w-5xl text-center mt-4 md:leading-[70px]">
                         Land your dream job with <span className=" bg-gradient-to-r from-green-700 to-green-600 bg-clip-text text-transparent text-nowrap">AI-powered </span> resumes
                     </h1>
 
                     <p className="max-w-md text-center text-base my-7">Create, edit and download professional resumes with AI-powered assistance</p>
 
-                    {/* CTA Buttons */}
+                  
                     <div className="flex items-center gap-4 ">
                         <Link to='/app' className="bg-green-500 hover:bg-green-600 text-white rounded-full px-9 h-12 m-1 ring-offset-2 ring-1 ring-green-400 flex items-center transition-colors">
                             Get started

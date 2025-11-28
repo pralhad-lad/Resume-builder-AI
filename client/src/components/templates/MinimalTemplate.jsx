@@ -107,7 +107,7 @@ const MinimalTemplate = ({ data, accentColor }) => {
               <li key={index}>
                 <p className="font-bold text-lg">{proj.name}</p>
 
-                {/* FIX ADDED */}
+             
                 {proj.project_type && (
                   <p className="text-sm font-semibold" style={{ color: accentColor }}>
                     {proj.project_type}

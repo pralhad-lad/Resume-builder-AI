@@ -7,7 +7,7 @@ const protect = async (req, res, next) => {
         return res.status(401).json({ message: 'Unauthorized' });
     }
 
-    // Fix: handle Bearer token format
+   
     if (token.startsWith("Bearer ")) {
         token = token.split(" ")[1];
     }

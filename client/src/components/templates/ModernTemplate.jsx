@@ -102,7 +102,7 @@ const ModernTemplate = ({ data, accentColor }) => {
                             <li key={index} className="border-l-4 pl-4 border-gray-300">
                                 <p className="text-xl font-bold">{proj.name}</p>
 
-                                {/* FIX: SHOW PROJECT TYPE */}
+                               
                                 {proj.project_type && (
                                     <p className="text-sm font-semibold mt-1" style={{ color: accentColor }}>
                                         {proj.project_type}

@@ -3,7 +3,7 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import Resume from "../models/Resume.js";
 
-// Token creation function
+
 const generateToken = (userId)=>{
     const token = jwt.sign({userId}, process.env.JWT_SECRET, {expiresIn: '7d'})
     return token
@@ -14,25 +14,24 @@ const generateToken = (userId)=>{
 export const registerUser = async (req, res)=>{
     try {
         const { name, email, password } = req.body;
-        // check if required fields are present
+    
         if(!name || !email || !password){
             return res.status(400).json({ message:'Missing required fields'})
         }
 
-        // check if user already exists
+        
         const user = await User.findOne({email})
         if(user){
             return res.status(400).json({ message:'User already present'})
         }
 
-        // create new user
+       
         const hashedPassword = await bcrypt.hash(password, 10)
         const newUser = await User.create({
             name, email, password:hashedPassword
         })
 
-        // After creating new user we have to generate the token and that token will be sent in response
-        // return success message
+        
         const token = generateToken(newUser._id)
         newUser.password = undefined;
 
@@ -49,22 +48,22 @@ export const loginUser = async (req, res)=>{
     try {
         const {  email, password } = req.body;
 
-        // check if user already exists
+       
         const user = await User.findOne({email})
         if(!user){
             return res.status(400).json({ message:'Invalid email or password'})
         }
 
-        //Verify password
+     
         if(!user.comparePassword(password)){
             return res.status(400).json({ message:'Invalid email or password'})
         }
 
-        //  return success message
-        const token = generateToken(user._id)   // changed newUser to user
+      
+        const token = generateToken(user._id)   
         user.password = undefined;
 
-        return res.status(200).json({ message:'Login successfull', token, user }) // changed newUser to user
+        return res.status(200).json({ message:'Login successfull', token, user }) 
 
     } catch (error) {
         return res.status(400).json({ message: error.message})
@@ -79,13 +78,13 @@ export const getUserById = async (req, res)=>{
         
         const userId = req.userId;
 
-        // check if user exist
+       
         const user = await User.findById(userId)
         if(!user){
             return res.status(404).json({ message: 'User not found'})
         }
 
-        // return user
+      
         user.password = undefined;
             return res.status(200).json({user})
 
@@ -100,7 +99,7 @@ export const getUserResumes = async (req, res) => {
     try {
         const userId = req.userId;
 
-        // return user resumes
+        
         const resumes = await Resume.find({userId})
         return res.status(200).json({ resumes })
     } catch (error) {

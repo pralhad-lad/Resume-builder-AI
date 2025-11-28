@@ -9,7 +9,7 @@ import aiRouter from './routes/aiRoutes.js';
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Database connection
+
 (async () => {
     await connectDB();
 })();
